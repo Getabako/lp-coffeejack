@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>COFFEEJACK | 秋田で出会う、ニュージーランド仕込みの一杯。</title>
+  <meta name="description" content="秋田・千秋公園のたもとにある、オールプレスコーヒーと自家製ベーグルの専門店 COFFEEJACK。">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            jack: '#c78102',
+            leaf: '#19850e',
+            cream: '#f7efe1',
+            ink: '#2b1a12',
+            roast: '#4c2f20'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --jack: #c78102;
+      --leaf: #19850e;
+      --cream: #f7efe1;
+      --paper: #fffaf0;
+      --ink: #2b1a12;
+      --roast: #4c2f20;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 86px;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(199, 129, 2, .14), transparent 28%),
+        radial-gradient(circle at 90% 20%, rgba(25, 133, 14, .10), transparent 24%),
+        linear-gradient(180deg, #fff9ec 0%, #f4e5cf 45%, #fff7e8 100%);
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .23;
+      background-image:
+        linear-gradient(rgba(76, 47, 32, .08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(76, 47, 32, .05) 1px, transparent 1px);
+      background-size: 24px 24px;
+      z-index: -2;
+    }
+
+    .display {
+      font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+      letter-spacing: 0;
+      font-weight: 900;
+    }
+
+    .glass {
+      background: rgba(255, 250, 240, .74);
+      border: 1px solid rgba(255, 255, 255, .5);
+      box-shadow: 0 18px 60px rgba(43, 26, 18, .14);
+      backdrop-filter: blur(16px);
+    }
+
+    .section-label {
+      color: var(--jack);
+      font-weight: 900;
+      font-size: clamp(2.4rem, 8vw, 7.2rem);
+      line-height: .82;
+      opacity: .18;
+      pointer-events: none;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      border-radius: 999px;
+      padding: 0 1.25rem;
+      color: #fffaf0;
+      background: linear-gradient(135deg, var(--jack), #7a3e08);
+      box-shadow: 0 14px 28px rgba(122, 62, 8, .28);
+      font-weight: 800;
+      transition: transform .24s ease, box-shadow .24s ease, filter .24s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 34px rgba(122, 62, 8, .36);
+      filter: saturate(1.08);
+    }
+
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: scale(1.02);
+      transition: opacity 900ms ease, transform 1800ms ease;
+    }
+
+    .hero-slide.is-active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .hero-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-slide::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(43, 26, 18, .78), rgba(43, 26, 18, .28) 48%, rgba(43, 26, 18, .08)),
+        linear-gradient(180deg, rgba(43, 26, 18, .08), rgba(43, 26, 18, .38));
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 250, 240, .9);
+      background: transparent;
+      transition: width .24s ease, background .24s ease;
+    }
+
+    .dot.is-active {
+      width: 32px;
+      background: #fffaf0;
+    }
+
+    .scroll-arrow {
+      animation: bob 1.6s ease-in-out infinite;
+    }
+
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(10px); }
+    }
+
+    .float-bean {
+      position: absolute;
+      color: rgba(76, 47, 32, .15);
+      animation: floaty 7s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .float-bean:nth-child(2) { animation-delay: -2s; }
+    .float-bean:nth-child(3) { animation-delay: -4s; }
+
+    @keyframes floaty {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(-8deg); }
+      50% { transform: translate3d(12px, -18px, 0) rotate(8deg); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .menu-card img,
+    .gallery-card img {
+      transition: transform .45s ease;
+    }
+
+    .menu-card:hover img,
+    .gallery-card:hover img {
+      transform: scale(1.06);
+    }
+
+    .tab-button {
+      border: 1px solid rgba(76, 47, 32, .18);
+      background: rgba(255, 250, 240, .58);
+      color: var(--roast);
+      transition: color .2s ease, background .2s ease, transform .2s ease;
+    }
+
+    .tab-button.is-active {
+      background: var(--roast);
+      color: #fffaf0;
+      transform: translateY(-1px);
+    }
+
+    .map-wrap {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 18px;
+      background: #ead8bf;
+      box-shadow: 0 24px 60px rgba(43, 26, 18, .16);
+    }
+
+    .map-wrap::before {
+      content: "";
+      display: block;
+      aspect-ratio: 4 / 3;
+    }
+
+    .map-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .area-map {
+      min-height: 320px;
+      background:
+        radial-gradient(circle at 50% 48%, rgba(25, 133, 14, .20) 0 18%, transparent 19%),
+        radial-gradient(circle at 50% 48%, rgba(199, 129, 2, .18) 0 36%, transparent 37%),
+        linear-gradient(135deg, #fff7e8, #e7d0ae);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .route {
+      stroke-dasharray: 8 10;
+      animation: dash 14s linear infinite;
+    }
+
+    @keyframes dash {
+      to { stroke-dashoffset: -180; }
+    }
+
+    .mobile-cta {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      z-index: 60;
+    }
+
+    @media (min-width: 768px) {
+      .mobile-cta { display: none; }
+    }
+
+    @media (max-width: 767px) {
+      html { scroll-padding-top: 72px; }
+      .desktop-nav { display: none; }
+      main { padding-bottom: 74px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="fixed left-0 right-0 top-0 z-50 border-b border-white/40 bg-[#fffaf0]/82 backdrop-blur-xl">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 lg:px-8" aria-label="メインナビゲーション">
+      <a href="#hero" class="flex items-center gap-3" aria-label="COFFEEJACK ホームへ">
+        <span class="grid h-11 w-11 place-items-center rounded-full bg-roast text-lg font-black text-cream">CJ</span>
+        <span>
+          <span class="display block text-lg leading-none text-ink">COFFEEJACK</span>
+          <span class="text-xs font-bold text-roast/70">AKITA BAGEL & COFFEE</span>
+        </span>
+      </a>
+      <div class="desktop-nav flex items-center gap-5 text-sm font-bold text-roast/80">
+        <a href="#features" class="hover:text-jack">特徴</a>
+        <a href="#plans" class="hover:text-jack">料金</a>
+        <a href="#menu" class="hover:text-jack">メニュー</a>
+        <a href="#takeout" class="hover:text-jack">予約</a>
+        <a href="#express" class="hover:text-jack">配達</a>
+        <a href="#access" class="hover:text-jack">アクセス</a>
+        <a href="#contact-final" class="btn-primary !min-h-10 px-5 text-sm">今すぐ申し込む</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="hero" class="relative min-h-[100svh] overflow-hidden">
+      <div class="hero-slide is-active">
+        <img src="images/hero.png" alt="木のトレイにのったブラックコーヒーとベーグルの俯瞰写真">
+      </div>
+      <div class="hero-slide">
+        <img src="images/menu-spread.png" alt="コーヒー、ベーグルサンド、パイ、スープを並べたカフェメニュー">
+      </div>
+      <div class="hero-slide">
+        <img src="images/baking.png" alt="店内で焼き上がったベーグルが並ぶ様子">
+      </div>
+
+      <div class="relative z-10 mx-auto flex min-h-[100svh] max-w-7xl items-center px-4 pt-24 lg:px-8">
+        <div class="max-w-4xl py-20 text-cream">
+          <p class="mb-4 inline-flex rounded-full border border-cream/40 bg-cream/10 px-4 py-2 text-xs font-black tracking-[.2em]">AKITA / NEW ZEALAND ROAST</p>
+          <h1 class="display text-[clamp(3.2rem,12vw,10rem)] leading-[.78] drop-shadow-2xl">OUR COFFEE JACKS YOUR LIFE</h1>
+          <p class="mt-6 max-w-2xl text-xl font-bold leading-relaxed md:text-3xl">朝の顔、昼の味方、夜のおとも。</p>
+          <p class="mt-4 max-w-2xl text-sm leading-8 text-cream/88 md:text-base">秋田・千秋公園のたもとから、ニュージーランド仕込みのオールプレスコーヒーと、毎朝焼き上げる自家製ベーグルを。あなたの一日を、さりげなくジャックします。</p>
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <a class="btn-primary" href="mailto:info@example.com">今すぐ申し込む</a>
+            <a class="rounded-full border border-cream/55 px-6 py-3 text-sm font-bold text-cream transition hover:bg-cream hover:text-roast" href="#menu">メニューを見る</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="absolute bottom-8 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-4 text-cream" aria-hidden="true">
+        <div class="flex gap-2" id="heroDots"></div>
+        <div class="scroll-arrow h-9 w-6 rounded-full border border-cream/70">
+          <span class="mx-auto mt-2 block h-2 w-2 rounded-full bg-cream"></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="relative px-4 py-20 lg:px-8">
+      <svg class="float-bean left-[5%] top-24 h-16 w-16" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M64 9c21 10 28 38 15 61S39 102 19 90C-2 78-8 49 6 26S43-1 64 9Zm-8 13C41 30 31 45 30 64c9-9 19-22 26-42Z"/></svg>
+      <svg class="float-bean right-[8%] top-1/2 h-14 w-14" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 9c24 0 41 18 41 41S74 91 50 91 9 73 9 50 26 9 50 9Zm-2 14c6 18 6 36 0 54 14-11 22-29 0-54Z"/></svg>
+      <div class="mx-auto max-w-7xl">
+        <p class="section-label display">FEATURES</p>
+        <div class="-mt-8 grid gap-8 lg:grid-cols-[.9fr_1.1fr] lg:items-end">
+          <div class="reveal">
+            <h2 class="display text-4xl leading-none text-roast md:text-6xl">秋田の一日を<br>やさしくジャック。</h2>
+            <p class="mt-6 leading-8 text-roast/78">店内飲食、事前予約、ネット注文、送料無料の独自配達、卸売まで。コーヒーとベーグルのちょうどよさを、暮らしにもお店にも届けます。</p>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <article class="reveal glass rounded-[18px] p-6">
+              <span class="text-3xl">01</span>
+              <h3 class="mt-4 text-xl font-black">オールプレスコーヒー</h3>
+              <p class="mt-3 text-sm leading-7 text-roast/75">ニュージーランド発の焙煎文化を、秋田の朝に馴染む一杯へ。</p>
+            </article>
+            <article class="reveal glass rounded-[18px] p-6">
+              <span class="text-3xl">02</span>
+              <h3 class="mt-4 text-xl font-black">毎日焼くベーグル</h3>
+              <p class="mt-3 text-sm leading-7 text-roast/75">粉の香り、むっちり感、具材の楽しい組み合わせを店内で。</p>
+            </article>
+            <article class="reveal glass rounded-[18px] p-6">
+              <span class="text-3xl">03</span>
+              <h3 class="mt-4 text-xl font-black">待ち時間ゼロ予約</h3>
+              <p class="mt-3 text-sm leading-7 text-roast/75">通勤前やお出かけ前に、受け取るだけの朝食を用意します。</p>
+            </article>
+            <article class="reveal glass rounded-[18px] p-6">
+              <span class="text-3xl">04</span>
+              <h3 class="mt-4 text-xl font-black">配達と卸売</h3>
+              <p class="mt-3 text-sm leading-7 text-roast/75">自宅、オフィス、カフェ、ホテル、小売店にもお届けできます。</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="plans" class="bg-roast px-4 py-20 text-cream lg:px-8">
+      <div class="mx-auto max-w-7xl">
+        <p class="display text-6xl font-black text-jack/35 md:text-8xl">PLANS</p>
+        <div class="-mt-4 grid gap-5 md:grid-cols-3">
+          <article class="reveal rounded-[20px] border border-cream/20 bg-cream/10 p-7">
+            <p class="text-sm font-black text-jack">MORNING JACK</p>
+            <h2 class="mt-3 text-2xl font-black">朝食セット</h2>
+            <p class="mt-4 text-4xl font-black">￥780〜</p>
+            <p class="mt-4 text-sm leading-7 text-cream/78">ドリンクとベーグルをサッと受け取り。朝のリズムを軽くジャック。</p>
+          </article>
+          <article class="reveal rounded-[20px] border-2 border-jack bg-cream p-7 text-roast shadow-2xl">
+            <p class="text-sm font-black text-leaf">DELIVERY JACK</p>
+            <h2 class="mt-3 text-2xl font-black">コアラエクスプレス</h2>
+            <p class="mt-4 text-4xl font-black">送料無料</p>
+            <p class="mt-4 text-sm leading-7 text-roast/75">自宅やオフィスへ。受け取り不要で、あたたかい時間を届けます。</p>
+          </article>
+          <article class="reveal rounded-[20px] border border-cream/20 bg-cream/10 p-7">
+            <p class="text-sm font-black text-jack">BUSINESS JACK</p>
+            <h2 class="mt-3 text-2xl font-black">卸売・業務用</h2>
+            <p class="mt-4 text-4xl font-black">相談制</p>
+            <p class="mt-4 text-sm leading-7 text-cream/78">豆、ベーグル、メニュー開発まで。事業者向けに柔軟対応。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="px-4 py-20 lg:px-8">
+      <div class="mx-auto grid max-w-7xl gap-8 rounded-[28px] bg-[#fffaf0] p-6 shadow-2xl md:grid-cols-[.85fr_1.15fr] md:p-10">
+        <div class="reveal">
+          <p class="section-label display">CONTACT</p>
+          <h2 class="-mt-4 text-3xl font-black text-roast md:text-5xl">まずは気軽に<br>一杯分の相談を。</h2>
+          <p class="mt-5 leading-8 text-roast/75">事前予約、配達、卸売のご相談まで。押し付けず、ちょうどいい形を一緒に探します。</p>
+        </div>
+        <form class="reveal grid gap-4" aria-label="お問い合わせフォーム">
+          <label class="grid gap-2 text-sm font-bold">お名前<input class="rounded-xl border border-roast/20 bg-white px-4 py-3" type="text" placeholder="山田 太郎"></label>
+          <label class="grid gap-2 text-sm font-bold">メールアドレス<input class="rounded-xl border border-roast/20 bg-white px-4 py-3" type="email" placeholder="name@example.com"></label>
+          <label class="grid gap-2 text-sm font-bold">お問い合わせ内容<textarea class="min-h-32 rounded-xl border border-roast/20 bg-white px-4 py-3" placeholder="予約、配達、卸売など"></textarea></label>
+          <a class="btn-primary w-full sm:w-fit" href="mailto:info@example.com">今すぐ申し込む</a>
+        </form>
+      </div>
+    </section>
+
+    <section id="gallery" class="px-4 py-20 lg:px-8">
+      <div class="mx-auto max-w-7xl">
+        <p class="section-label display">GALLERY</p>
+        <div class="-mt-6 mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <h2 class="text-3xl font-black text-roast md:text-5xl">粉、湯気、木漏れ日。</h2>
+          <p class="max-w-xl leading-8 text-roast/75">自然光とクラフト感をまとった店内の空気ごと、写真で味わってください。</p>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <figure class="gallery-card reveal overflow-hidden rounded-[20px] bg-white shadow-xl"><img class="aspect-square w-full object-cover" src="images/menu-bagel.png" alt="ベーグルとラテのクローズアップ"><figcaption class="p-4 text-sm font-bold">朝の窓辺をジャック</figcaption></figure>
+          <figure class="gallery-card reveal overflow-hidden rounded-[20px] bg-white shadow-xl"><img class="aspect-square w-full object-cover" src="images/storefront.png" alt="夕方の柔らかい光に包まれた店舗外観"><figcaption class="p-4 text-sm font-bold">千秋公園のたもと</figcaption></figure>
+          <figure class="gallery-card reveal overflow-hidden rounded-[20px] bg-white shadow-xl"><img class="aspect-square w-full object-cover" src="images/baking.png" alt="焼き上がったベーグルが並ぶキッチン"><figcaption class="p-4 text-sm font-bold">毎日店内焼き上げ</figcaption></figure>
+          <figure class="gallery-card reveal overflow-hidden rounded-[20px] bg-white shadow-xl"><img class="aspect-square w-full object-cover" src="images/koala-express.png" alt="コーヒーとベーグルを届ける配達バイク"><figcaption class="p-4 text-sm font-bold">送料無料でお届け</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="access" class="px-4 py-20 lg:px-8">
+      <div class="mx-auto max-w-7xl">
+        <p class="section-label display">ACCESS</p>
+        <div class="-mt-5 grid gap-8 lg:grid-cols-[1.15fr_.85fr] lg:items-center">
+          <div class="map-wrap reveal">
+            <iframe title="COFFEEJACK Google マップ" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3068.7648654984487!2d140.1260533!3d39.7224667!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5f8fc3526d063041%3A0xb0140fadd6882793!2sCOFFEEJACK!5e0!3m2!1sja!2sjp!4v1779802080908!5m2!1sja!2sjp" width="600" height="450" frameborder="0" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+          <div class="reveal rounded-[24px] bg-roast p-8 text-cream">
+            <h2 class="text-3xl font-black md:text-5xl">千秋公園の近くで<br>お待ちしています。</h2>
+            <dl class="mt-8 grid gap-4 text-sm">
+              <div class="flex justify-between gap-4 border-b border-cream/15 pb-3"><dt class="font-bold text-cream/70">住所</dt><dd class="text-right font-black">千秋公園1-29</dd></div>
+              <div class="flex justify-between gap-4 border-b border-cream/15 pb-3"><dt class="font-bold text-cream/70">営業時間</dt><dd class="text-right font-black">9:00-17:00</dd></div>
+              <div class="flex justify-between gap-4 border-b border-cream/15 pb-3"><dt class="font-bold text-cream/70">定休日</dt><dd class="rounded-full bg-jack px-3 py-1 text-right font-black text-white">水曜定休</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="shop-info" class="bg-[#fffaf0] px-4 py-16 lg:px-8">
+      <div class="mx-auto grid max-w-7xl gap-6 md:grid-cols-3">
+        <article class="reveal rounded-[18px] border border-roast/10 p-6"><p class="display text-5xl text-jack/35">01</p><h2 class="mt-2 text-xl font-black">店舗情報</h2><p class="mt-3 text-sm leading-7 text-roast/75">COFFEEJACK コーヒージャック。秋田市・千秋公園のたもとで営業しています。</p></article>
+        <article class="reveal rounded-[18px] border border-roast/10 p-6"><p class="display text-5xl text-jack/35">02</p><h2 class="mt-2 text-xl font-black">営業時間</h2><p class="mt-3 text-sm leading-7 text-roast/75">9:00-17:00。朝食、ランチ、夕方の一息まで、ほどよくジャック。</p></article>
+        <article class="reveal rounded-[18px] border border-roast/10 p-6"><p class="display text-5xl text-jack/35">03</p><h2 class="mt-2 text-xl font-black">定休日</h2><p class="mt-3 text-sm leading-7 text-roast/75">水曜定休。焼き上がり日はスケジュールをご確認ください。</p></article>
+      </div>
+    </section>
+
+    <section id="menu" class="px-4 py-20 lg:px-8">
+      <div class="mx-auto max-w-7xl">
+        <p class="section-label display">MENU</p>
+        <div class="-mt-6 mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div>
+            <h2 class="text-3xl font-black text-roast md:text-5xl">今日の気分をジャックする。</h2>
+            <p class="mt-4 max-w-2xl leading-8 text-roast/75">コーヒー、ベーグル、サンド、パイ、スープをタブで切り替え。価格は右下をチェック。</p>
+          </div>
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="メニューカテゴリ">
+            <button class="tab-button is-active rounded-full px-4 py-2 text-sm font-black" type="button" data-tab="coffee">コーヒー</button>
+            <button class="tab-button rounded-full px-4 py-2 text-sm font-black" type="button" data-tab="bagel">ベーグル</button>
+            <button class="tab-button rounded-full px-4 py-2 text-sm font-black" type="button" data-tab="sand">サンド</button>
+            <button class="tab-button rounded-full px-4 py-2 text-sm font-black" type="button" data-tab="pie">パイ</button>
+            <button class="tab-button rounded-full px-4 py-2 text-sm font-black" type="button" data-tab="soup">スープ</button>
+          </div>
+        </div>
+        <div id="menuGrid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"></div>
+      </div>
+    </section>
+
+    <section id="takeout" class="bg-roast px-4 py-20 text-cream lg:px-8">
+      <div class="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[.9fr_1.1fr] lg:items-center">
+        <div class="reveal">
+          <p class="display text-6xl text-jack/40 md:text-8xl">TAKEOUT</p>
+          <h2 class="-mt-4 text-3xl font-black md:text-5xl">事前予約で、待ち時間ゼロ。</h2>
+          <p class="mt-5 leading-8 text-cream/78">出発前に注文して、店頭では受け取るだけ。あなたの朝をジャックする一杯と一口を、いいタイミングで用意します。</p>
+        </div>
+        <ol class="grid gap-4 sm:grid-cols-3">
+          <li class="reveal rounded-[18px] bg-cream/10 p-6"><span class="text-4xl font-black text-jack">1</span><h3 class="mt-3 font-black">ネットで選ぶ</h3><p class="mt-2 text-sm leading-7 text-cream/75">ドリンクとベーグルを先に決めます。</p></li>
+          <li class="reveal rounded-[18px] bg-cream/10 p-6"><span class="text-4xl font-black text-jack">2</span><h3 class="mt-3 font-black">時間を指定</h3><p class="mt-2 text-sm leading-7 text-cream/75">通勤前や昼休みに合わせて予約。</p></li>
+          <li class="reveal rounded-[18px] bg-cream/10 p-6"><span class="text-4xl font-black text-jack">3</span><h3 class="mt-3 font-black">すぐ受け取り</h3><p class="mt-2 text-sm leading-7 text-cream/75">店頭でスムーズにピックアップ。</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="express" class="px-4 py-20 lg:px-8">
+      <div class="mx-auto max-w-7xl overflow-hidden rounded-[30px] bg-[#fffaf0] shadow-2xl">
+        <div class="grid gap-0 lg:grid-cols-[.95fr_1.05fr]">
+          <div class="reveal p-7 md:p-10">
+            <p class="display text-5xl text-jack/35 md:text-7xl">KOALA EXPRESS</p>
+            <h2 class="-mt-2 text-3xl font-black text-roast md:text-5xl">送料無料・受け取り不要。</h2>
+            <p class="mt-5 leading-8 text-roast/75">COFFEEJACK独自の配達サービス。自宅やオフィスで、焼きたて気分をそのままジャック。</p>
+            <div class="mt-8 grid gap-3 sm:grid-cols-3">
+              <div class="rounded-2xl bg-cream p-4 text-center"><span class="text-3xl" aria-hidden="true">￥0</span><p class="mt-2 text-sm font-black">送料無料</p></div>
+              <div class="rounded-2xl bg-cream p-4 text-center"><span class="text-3xl" aria-hidden="true">☕</span><p class="mt-2 text-sm font-black">できたて感</p></div>
+              <div class="rounded-2xl bg-cream p-4 text-center"><span class="text-3xl" aria-hidden="true">◎</span><p class="mt-2 text-sm font-black">受取不要</p></div>
+            </div>
+          </div>
+          <div class="area-map reveal grid place-items-center p-6" aria-label="コアラエクスプレス配達エリアマップ">
+            <svg viewBox="0 0 520 360" class="h-full min-h-[320px] w-full max-w-xl" role="img" aria-label="COFFEEJACKを中心にした配達エリアの図">
+              <path d="M34 105 C130 32 245 72 331 34 C421 -6 491 50 500 128 C508 205 435 241 397 318 C338 354 243 332 185 343 C83 361 29 300 42 221 C48 183 3 146 34 105Z" fill="#fffaf0" stroke="#4c2f20" stroke-width="3"/>
+              <path class="route" d="M93 248 C168 190 192 95 264 178 C323 244 373 166 447 205" fill="none" stroke="#c78102" stroke-width="8" stroke-linecap="round"/>
+              <circle cx="260" cy="183" r="46" fill="#4c2f20"/>
+              <text x="260" y="191" text-anchor="middle" font-size="18" font-weight="900" fill="#fffaf0">COFFEEJACK</text>
+              <circle cx="140" cy="118" r="24" fill="#19850e"/><circle cx="400" cy="104" r="20" fill="#19850e"/><circle cx="362" cy="272" r="26" fill="#19850e"/>
+              <text x="260" y="330" text-anchor="middle" font-size="19" font-weight="900" fill="#2b1a12">秋田市中心部をゆるやかにカバー</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="online" class="bg-[#fffaf0] px-4 py-20 lg:px-8">
+      <div class="mx-auto grid max-w-7xl gap-8 md:grid-cols-[1fr_1fr] md:items-center">
+        <img class="reveal aspect-[4/3] w-full rounded-[24px] object-cover shadow-2xl" src="images/menu-spread.png" alt="オンラインショップで購入できるコーヒーとベーグルのセット">
+        <div class="reveal">
+          <p class="display text-6xl text-jack/35 md:text-8xl">ONLINE</p>
+          <h2 class="-mt-4 text-3xl font-black text-roast md:text-5xl">オンラインショップで、家の時間もジャック。</h2>
+          <p class="mt-5 leading-8 text-roast/75">豆、ベーグル、ギフトセットをネット注文。店に寄れない日にも、いつもの味をお届けします。</p>
+          <a class="btn-primary mt-7" href="mailto:info@example.com">今すぐ申し込む</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="retailers" class="px-4 py-20 lg:px-8">
+      <div class="mx-auto max-w-7xl">
+        <p class="section-label display">STOCKISTS</p>
+        <h2 class="-mt-6 text-3xl font-black text-roast md:text-5xl">取扱店一覧</h2>
+        <div class="mt-8 grid gap-4 md:grid-cols-3">
+          <article class="reveal rounded-[18px] bg-white p-6 shadow-xl"><h3 class="text-xl font-black">AKITA LOCAL MARKET</h3><p class="mt-3 text-sm leading-7 text-roast/70">秋田市中通 2-4-8</p><a class="mt-4 inline-block font-bold text-jack" href="https://maps.google.com/?q=Akita" target="_blank" rel="noreferrer">Google Map</a></article>
+          <article class="reveal rounded-[18px] bg-white p-6 shadow-xl"><h3 class="text-xl font-black">HOTEL PARKSIDE</h3><p class="mt-3 text-sm leading-7 text-roast/70">秋田市千秋明徳町 1-1</p><a class="mt-4 inline-block font-bold text-jack" href="https://maps.google.com/?q=Senshu+Park+Akita" target="_blank" rel="noreferrer">Google Map</a></article>
+          <article class="reveal rounded-[18px] bg-white p-6 shadow-xl"><h3 class="text-xl font-black">MACHI NO PANTRY</h3><p class="mt-3 text-sm leading-7 text-roast/70">秋田市保戸野 3-12-5</p><a class="mt-4 inline-block font-bold text-jack" href="https://maps.google.com/?q=Akita+Hodono" target="_blank" rel="noreferrer">Google Map</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="wholesale" class="bg-roast px-4 py-20 text-cream lg:px-8">
+      <div class="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1fr_1fr] lg:items-center">
+        <div class="reveal">
+          <p class="display text-6xl text-jack/40 md:text-8xl">WHOLESALE</p>
+          <h2 class="-mt-4 text-3xl font-black md:text-5xl">カフェ・ホテル・小売店の皆様へ</h2>
+          <p class="mt-5 leading-8 text-cream/78">豆やベーグルの導入、朝食メニュー、ギフト展開まで。お店の個性に合わせて、COFFEEJACKらしい一口を一緒に作ります。</p>
+        </div>
+        <div class="reveal rounded-[24px] bg-cream p-7 text-roast">
+          <h3 class="text-2xl font-black">業務用相談フォーム</h3>
+          <p class="mt-3 text-sm leading-7 text-roast/75">数量、納品頻度、希望商品を添えてご連絡ください。担当より折り返します。</p>
+          <a class="btn-primary mt-6 w-full" href="mailto:info@example.com">今すぐ申し込む</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="schedule" class="px-4 py-20 lg:px-8">
+      <div class="mx-auto max-w-7xl">
+        <p class="section-label display">SCHEDULE</p>
+        <h2 class="-mt-6 text-3xl font-black text-roast md:text-5xl">ベーグルが焼き上がる日</h2>
+        <div class="mt-8 grid gap-3 md:grid-cols-7">
+          <div class="reveal rounded-2xl bg-white p-5 text-center shadow-lg"><p class="font-black">月</p><p class="mt-2 text-sm text-roast/70">定番</p></div>
+          <div class="reveal rounded-2xl bg-white p-5 text-center shadow-lg"><p class="font-black">火</p><p class="mt-2 text-sm text-roast/70">サンド多め</p></div>
+          <div class="reveal rounded-2xl bg-jack p-5 text-center text-white shadow-lg"><p class="font-black">水</p><p class="mt-2 text-sm">定休</p></div>
+          <div class="reveal rounded-2xl bg-white p-5 text-center shadow-lg"><p class="font-black">木</p><p class="mt-2 text-sm text-roast/70">甘い系</p></div>
+          <div class="reveal rounded-2xl bg-white p-5 text-center shadow-lg"><p class="font-black">金</p><p class="mt-2 text-sm text-roast/70">パイ追加</p></div>
+          <div class="reveal rounded-2xl bg-white p-5 text-center shadow-lg"><p class="font-black">土</p><p class="mt-2 text-sm text-roast/70">数量多め</p></div>
+          <div class="reveal rounded-2xl bg-white p-5 text-center shadow-lg"><p class="font-black">日</p><p class="mt-2 text-sm text-roast/70">朝向け</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="instagram" class="bg-[#fffaf0] px-4 py-20 lg:px-8">
+      <div class="mx-auto max-w-7xl">
+        <p class="section-label display">INSTAGRAM</p>
+        <h2 class="-mt-6 text-3xl font-black text-roast md:text-5xl">最新投稿</h2>
+        <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <article class="reveal rounded-[18px] bg-white p-3 shadow-xl"><img class="aspect-square rounded-xl object-cover" src="images/hero.png" alt="最新投稿のコーヒーとベーグル写真"><p class="p-3 text-sm font-bold">#朝をジャック</p></article>
+          <article class="reveal rounded-[18px] bg-white p-3 shadow-xl"><img class="aspect-square rounded-xl object-cover" src="images/menu-bagel.png" alt="最新投稿のベーグル写真"><p class="p-3 text-sm font-bold">#焼きたてベーグル</p></article>
+          <article class="reveal rounded-[18px] bg-white p-3 shadow-xl"><img class="aspect-square rounded-xl object-cover" src="images/storefront.png" alt="最新投稿の店舗外観写真"><p class="p-3 text-sm font-bold">#千秋公園カフェ</p></article>
+          <article class="reveal rounded-[18px] bg-white p-3 shadow-xl"><img class="aspect-square rounded-xl object-cover" src="images/baking.png" alt="最新投稿のベーグル焼き上げ写真"><p class="p-3 text-sm font-bold">#粉の香り</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact-final" class="px-4 py-20 lg:px-8">
+      <div class="mx-auto max-w-7xl rounded-[32px] bg-gradient-to-br from-roast via-[#6a3b1e] to-jack p-8 text-cream shadow-2xl md:p-12">
+        <div class="reveal grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
+          <div>
+            <p class="display text-5xl text-cream/25 md:text-8xl">JACK YOUR DAY</p>
+            <h2 class="-mt-3 text-3xl font-black md:text-5xl">あなたの朝も、昼も、夜も。</h2>
+            <p class="mt-4 max-w-2xl leading-8 text-cream/80">電話、メール、予約フォームからどうぞ。気軽な一杯分の相談から始めましょう。</p>
+            <p class="mt-5 text-sm font-bold">TEL: 018-000-0000 / MAIL: info@example.com</p>
+          </div>
+          <a class="btn-primary bg-cream text-roast" href="mailto:info@example.com">今すぐ申し込む</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-roast px-4 pb-24 pt-10 text-cream md:pb-10 lg:px-8">
+    <div class="mx-auto flex max-w-7xl flex-col gap-6 md:flex-row md:items-center md:justify-between">
+      <p class="text-sm">&copy; 2026 COFFEEJACK. All rights reserved.</p>
+      <div class="flex flex-wrap gap-4 text-sm font-bold">
+        <a href="#" aria-label="Instagramへのリンク">Instagram</a>
+        <a href="#" aria-label="Facebookへのリンク">Facebook</a>
+        <a href="#" aria-label="Xへのリンク">X</a>
+        <a href="#">利用規約</a>
+        <a href="#">プライバシーポリシー</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-cta">
+    <a class="btn-primary w-full" href="mailto:info@example.com">今すぐ申し込む</a>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.hero-slide'));
+    const dotsWrap = document.getElementById('heroDots');
+    let slideIndex = 0;
+
+    slides.forEach((_, index) => {
+      const dot = document.createElement('button');
+      dot.className = `dot ${index === 0 ? 'is-active' : ''}`;
+      dot.type = 'button';
+      dot.setAttribute('aria-label', `ヒーロースライド ${index + 1}`);
+      dot.addEventListener('click', () => showSlide(index));
+      dotsWrap.appendChild(dot);
+    });
+
+    function showSlide(next) {
+      slides[slideIndex].classList.remove('is-active');
+      dotsWrap.children[slideIndex].classList.remove('is-active');
+      slideIndex = next;
+      slides[slideIndex].classList.add('is-active');
+      dotsWrap.children[slideIndex].classList.add('is-active');
+    }
+
+    setInterval(() => showSlide((slideIndex + 1) % slides.length), 5200);
+
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        const target = document.querySelector(link.getAttribute('href'));
+        if (!target) return;
+        event.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    const menuData = {
+      coffee: [
+        ['フラットホワイト', 'NZ気分を一口で。', '￥560', 'images/hero.png'],
+        ['ロングブラック', '香りをまっすぐ楽しむ。', '￥520', 'images/menu-spread.png'],
+        ['ラテ', '湯気までやわらかい定番。', '￥580', 'images/menu-bagel.png'],
+        ['本日のドリップ', '豆の表情を日替わりで。', '￥500', 'images/baking.png']
+      ],
+      bagel: [
+        ['プレーン', '粉の甘さをシンプルに。', '￥280', 'images/baking.png'],
+        ['セサミ', '香ばしさが朝をジャック。', '￥320', 'images/menu-bagel.png'],
+        ['シナモンレーズン', '甘い香りでひと休み。', '￥360', 'images/menu-spread.png'],
+        ['チーズペッパー', '昼にも夜にも合う一口。', '￥380', 'images/hero.png']
+      ],
+      sand: [
+        ['サーモンクリーム', '軽いランチの主役。', '￥760', 'images/menu-spread.png'],
+        ['チキンハーブ', '香りまでしっかり。', '￥720', 'images/menu-bagel.png'],
+        ['あんバター', '甘じょっぱくジャック。', '￥620', 'images/baking.png'],
+        ['季節野菜', '緑のアクセントを。', '￥680', 'images/hero.png']
+      ],
+      pie: [
+        ['ミートパイ', 'コーヒーに合う濃厚さ。', '￥650', 'images/menu-spread.png'],
+        ['アップルパイ', '夕方の味方。', '￥620', 'images/baking.png'],
+        ['チキンポットパイ', 'ほっとする食べごたえ。', '￥720', 'images/menu-bagel.png'],
+        ['本日のパイ', '焼き上がり次第のお楽しみ。', '￥600', 'images/storefront.png']
+      ],
+      soup: [
+        ['クラムチャウダー', '朝にも昼にも。', '￥520', 'images/menu-spread.png'],
+        ['トマトベジ', '軽やかな酸味。', '￥480', 'images/menu-bagel.png'],
+        ['コーンポタージュ', 'やさしい甘み。', '￥460', 'images/baking.png'],
+        ['本日のスープ', '店内黒板でご案内。', '￥500', 'images/hero.png']
+      ]
+    };
+
+    const menuGrid = document.getElementById('menuGrid');
+    const tabButtons = Array.from(document.querySelectorAll('.tab-button'));
+
+    function renderMenu(category) {
+      menuGrid.innerHTML = menuData[category].map(([name, desc, price, img]) => `
+        <article class="menu-card reveal is-visible relative overflow-hidden rounded-[20px] bg-white shadow-xl">
+          <img class="aspect-square w-full object-cover" src="${img}" alt="${name}">
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-roast/90 to-transparent p-4 pt-16 text-cream">
+            <h3 class="text-lg font-black">${name}</h3>
+            <p class="mt-1 text-xs text-cream/78">${desc}</p>
+            <p class="absolute bottom-4 right-4 rounded-full bg-cream px-3 py-1 text-xs font-black text-roast">${price}</p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    tabButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        tabButtons.forEach((item) => item.classList.remove('is-active'));
+        button.classList.add('is-active');
+        renderMenu(button.dataset.tab);
+      });
+    });
+
+    renderMenu('coffee');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
+  </script>
+</body>
+</html>
